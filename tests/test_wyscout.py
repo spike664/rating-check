@@ -81,3 +81,10 @@ def test_load_matches_one_row_per_match(tmp_path):
     df = wyscout.load_matches(tmp_path, "Test")
     assert len(df) == 1
     assert df.iloc[0].competitionId == 364
+
+
+def test_minutes_played(tmp_path):
+    _write(tmp_path / "matches" / "matches_Test.json", [MATCH])
+    lineups = wyscout.load_lineups(tmp_path, "Test")
+    mins = dict(zip(lineups["playerId"], wyscout.minutes_played(lineups)))
+    assert mins == {7: 90, 8: 61, 9: 29}

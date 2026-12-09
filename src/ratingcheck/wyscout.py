@@ -120,3 +120,15 @@ def load_players(raw_dir: Path) -> pd.DataFrame:
         for p in records
     ]
     return pd.DataFrame(rows)
+
+
+def minutes_played(lineups: pd.DataFrame, match_length: int = 90) -> pd.Series:
+    """Approximate minutes per (matchId, playerId) row from lineups and substitutions.
+
+    Starters play from 0 until substituted (or the end); substitutes from their entry minute.
+    Red cards and stoppage time are not taken into account here.
+    """
+    start = lineups["sub_in_minute"].where(~lineups["starter"], 0)
+    end = lineups["sub_out_minute"].fillna(match_length).clip(upper=match_length)
+    played = lineups["starter"] | lineups["sub_in_minute"].notna()
+    return (end - start).clip(lower=0).where(played, 0)
