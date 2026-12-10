@@ -95,3 +95,34 @@ def test_player_table_joins_links_and_main_league():
     assert table.loc[1, "league"] == "Italy"
     assert table.loc[1, "team"] == 200
     assert table.loc[2, "attacking_finishing"] == 60
+
+
+def test_team_centring_removes_team_effect_and_drops_singletons():
+    table = pd.DataFrame(
+        {
+            "group": ["defender"] * 5,
+            "team": [1, 1, 2, 2, 3],
+            "attacking_short_passing": [80.0, 70.0, 60.0, 50.0, 99.0],
+            "short_passing": [0.10, 0.00, 0.50, 0.40, 0.9],
+        }
+    )
+    c = analysis.team_centred(table, "attacking_short_passing", "short_passing", "defender")
+    assert len(c) == 4
+    assert list(c["attacking_short_passing"]) == [5.0, -5.0, 5.0, -5.0]
+    assert c["short_passing"].round(6).tolist() == [0.05, -0.05, 0.05, -0.05]
+
+
+def test_range_restriction_ratio_and_goalkeepers_excluded():
+    snap = pd.DataFrame(
+        {
+            "player_positions": ["GK", "CB, RB", "ST", "CM"],
+            **{a: [0.0, 40.0, 60.0, 50.0] for a in analysis.ATTRIBUTES},
+        }
+    )
+    table = pd.DataFrame(
+        {"group": ["defender"] * 2, **{a: [45.0, 55.0] for a in analysis.ATTRIBUTES}}
+    )
+    spread = analysis.range_restriction(table, snap).set_index(["attribute", "group"])
+    row = spread.loc[("attacking_finishing", "defender")]
+    assert row["sd_all_outfield"] == 10.0
+    assert round(row["sd_ratio"], 4) == round(pd.Series([45.0, 55.0]).std() / 10.0, 4)

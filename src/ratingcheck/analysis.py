@@ -91,10 +91,12 @@ def run_cells(
     test_all: bool = False,
     n_boot: int = N_BOOT,
     n_perm: int = N_PERM,
+    test: bool = True,
 ) -> pd.DataFrame:
     """Correlation, interval, ceiling and (for testable cells) p-value of every cell.
 
     With test_all, every cell with at least 3 players gets a p-value (used for the controls).
+    With test=False no p-values are computed (used for the sensitivity analyses).
     """
     rows = []
     for pair_id, attribute, metric in pairs:
@@ -123,7 +125,7 @@ def run_cells(
                 row["status"] = "noise-limited"
             else:
                 row["status"] = "testable"
-            tested = row["status"] == "testable" or (test_all and n >= 3)
+            tested = test and (row["status"] == "testable" or (test_all and n >= 3))
             row["p"] = (
                 stats.permutation_p(x, y, n_perm=n_perm, seed=SEED, alternative=alternative)
                 if tested
@@ -204,3 +206,65 @@ def regression_cells(table: pd.DataFrame, n_boot: int = N_BOOT) -> pd.DataFrame:
 def _z(s: pd.Series) -> np.ndarray:
     v = s.to_numpy(float)
     return (v - v.mean()) / v.std()
+
+
+SENSITIVITY_COLUMNS = ["analysis", "id", "group", "n", "rho", "ci_low", "ci_high"]
+
+
+def sensitivity_cells(table: pd.DataFrame, name: str, n_boot: int = N_BOOT) -> pd.DataFrame:
+    """Correlation and interval of every hypothesis cell, with no test and no label."""
+    cells = run_cells(table, HYPOTHESES, {}, n_boot=n_boot, test=False)
+    return cells.assign(analysis=name)[SENSITIVITY_COLUMNS]
+
+
+def team_centred(table: pd.DataFrame, attribute: str, metric: str, group: str) -> pd.DataFrame:
+    """Attribute and metric minus their team means, within one group.
+
+    Players who are the only one of their team in the cell are dropped: centring leaves
+    them at exactly zero on both variables, which carries no information.
+    """
+    sub = table[table["group"] == group][[attribute, metric, "team"]].dropna()
+    sub = sub[sub.groupby("team")[attribute].transform("size") > 1]
+    means = sub.groupby("team")[[attribute, metric]].transform("mean")
+    return sub[[attribute, metric]] - means
+
+
+def team_centred_cells(table: pd.DataFrame, n_boot: int = N_BOOT) -> pd.DataFrame:
+    rows = []
+    for pair_id, attribute, metric in HYPOTHESES:
+        for group in GROUP_ORDER:
+            c = team_centred(table, attribute, metric, group)
+            x, y = c[attribute].to_numpy(float), c[metric].to_numpy(float)
+            row = {"analysis": "team_centred", "id": pair_id, "group": group, "n": len(c)}
+            if len(c) >= 3:
+                row["rho"] = stats.spearman(x, y)
+                row["ci_low"], row["ci_high"] = stats.bootstrap_ci(x, y, n_boot=n_boot, seed=SEED)
+            rows.append(row)
+    return pd.DataFrame(rows)[SENSITIVITY_COLUMNS]
+
+
+def is_outfield(positions: pd.Series) -> pd.Series:
+    """True unless the first listed position is GK (Leone `player_positions`)."""
+    return positions.fillna("").str.split(",").str[0].str.strip() != "GK"
+
+
+def range_restriction(table: pd.DataFrame, snapshot: pd.DataFrame) -> pd.DataFrame:
+    """Spread of every hypothesis attribute in each group against all outfield players."""
+    everyone = snapshot[is_outfield(snapshot["player_positions"])]
+    rows = []
+    for attribute in sorted({a for _, a, _ in HYPOTHESES}):
+        sd_all = everyone[attribute].std()
+        for group in GROUP_ORDER:
+            values = table.loc[table["group"] == group, attribute].dropna()
+            rows.append(
+                {
+                    "attribute": attribute,
+                    "group": group,
+                    "n": len(values),
+                    "mean": values.mean(),
+                    "sd": values.std(),
+                    "sd_all_outfield": sd_all,
+                    "sd_ratio": values.std() / sd_all,
+                }
+            )
+    return pd.DataFrame(rows)
