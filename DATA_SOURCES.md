@@ -66,3 +66,29 @@ FIFA 18 update 1 (28 August 2017) predates the game's release and is not used. B
 - Each snapshot has exactly one row per player (the loader stops on duplicates).
 - League names are not reliable for selecting the five leagues. `league_name` values such as "Premier League", "Serie A" and "Bundesliga" are shared by leagues in other countries and by lower divisions with different league ids, so a filter on the name gives inflated counts (for example 1,192 rows labelled "Premier League" in the primary snapshot). League membership is therefore taken from Wyscout, where each player's team and competition are known per match, and the game data is used only for attributes after players are matched.
 - SoFIFA ratings are set by EA from scout and fan input. They are an estimate of ability, not a measurement.
+
+## 3. Linking players between the two sources
+
+Wyscout has no SoFIFA ids, so players are linked by birth date and name (`ratingcheck.matching`, run with `scripts/run_matching.py`; bias check in `scripts/match_bias.py`). Names are decoded (many Wyscout names are stored with literal `\uXXXX` escapes), lower-cased and stripped of accents and punctuation.
+
+Rules, applied in order:
+1. Same birth date, and the candidate shares a surname token. The candidate with the most shared name tokens wins; ties are left unmatched.
+2. Birth date differs by a slip (same year, and only the day or only the month differs, or the two are swapped). Exactly one candidate must share every surname token and the first initial, or share two or more tokens including the first name.
+3. Birth year within one. Exactly one candidate must share the first name and every surname token.
+
+Every match from rules 2 and 3, and every rule 1 match resting on a single shared token, was reviewed by hand. One wrong rule 2 match found in review (two different players with overlapping surnames) led to the first-name and initial conditions above.
+
+**Result against the FIFA 18 primary snapshot** (players who started or came on in at least one league match):
+
+| League | Players | Linked | Rate |
+|---|---:|---:|---:|
+| England | 515 | 510 | 99.0% |
+| France | 542 | 526 | 97.0% |
+| Germany | 472 | 470 | 99.6% |
+| Italy | 534 | 524 | 98.1% |
+| Spain | 557 | 545 | 97.8% |
+| **All** | **2,570** | **2,525** | **98.2%** |
+
+Rule 1 linked 2,453, rule 2 linked 54 and rule 3 linked 18. No SoFIFA id is used twice. Birth dates differ between the sources for 72 linked players.
+
+**Bias check.** The 45 unlinked players played a median of 90 league minutes, against 1,388 for linked players, with a similar age and position mix. Among outfield players with at least 900 league minutes, 1,506 of 1,513 (99.5%) are linked. The seven who are not all appear in earlier FIFA 18 updates but not in the 28 May 2018 update, because they were dropped from the database before that date (date of their last FIFA 18 update in brackets): Toulalan (22 Jan), Bakambu (22 Jan), Cannavaro (8 Jan), Juan Cala (26 Feb), Joao Pedro (12 Mar), Jonathan Viera (26 Mar) and Thiago Motta (22 May). The protocol uses only the primary snapshot, so they are excluded rather than given an older rating.

@@ -88,3 +88,23 @@ def test_minutes_played(tmp_path):
     lineups = wyscout.load_lineups(tmp_path, "Test")
     mins = dict(zip(lineups["playerId"], wyscout.minutes_played(lineups)))
     assert mins == {7: 90, 8: 61, 9: 29}
+
+
+def test_minutes_played_red_card(tmp_path):
+    match = json.loads(json.dumps(MATCH))
+    team = match["teamsData"]["100"]["formation"]
+    team["lineup"][0]["redCards"] = "40"  # player 7 sent off
+    team["bench"][0]["redCards"] = "88"  # substitute 9 sent off after coming on at 61
+    _write(tmp_path / "matches" / "matches_Test.json", [match])
+    lineups = wyscout.load_lineups(tmp_path, "Test")
+    mins = dict(zip(lineups["playerId"], wyscout.minutes_played(lineups)))
+    assert mins == {7: 40, 8: 61, 9: 27}
+
+
+def test_red_card_in_stoppage_time_counts_full_match(tmp_path):
+    match = json.loads(json.dumps(MATCH))
+    match["teamsData"]["100"]["formation"]["lineup"][0]["redCards"] = "94"
+    _write(tmp_path / "matches" / "matches_Test.json", [match])
+    lineups = wyscout.load_lineups(tmp_path, "Test")
+    mins = dict(zip(lineups["playerId"], wyscout.minutes_played(lineups)))
+    assert mins[7] == 90

@@ -91,6 +91,7 @@ def load_lineups(raw_dir: Path, area: str) -> pd.DataFrame:
             for status in ("lineup", "bench"):
                 for p in formation.get(status) or []:
                     pid = p["playerId"]
+                    red = str(p.get("redCards", "0"))
                     rows.append(
                         {
                             "matchId": m["wyId"],
@@ -99,6 +100,7 @@ def load_lineups(raw_dir: Path, area: str) -> pd.DataFrame:
                             "starter": status == "lineup",
                             "sub_in_minute": sub_in.get(pid),
                             "sub_out_minute": sub_out.get(pid),
+                            "red_card_minute": int(red) if red.isdigit() and red != "0" else None,
                         }
                     )
     return pd.DataFrame(rows)
@@ -123,12 +125,19 @@ def load_players(raw_dir: Path) -> pd.DataFrame:
 
 
 def minutes_played(lineups: pd.DataFrame, match_length: int = 90) -> pd.Series:
-    """Approximate minutes per (matchId, playerId) row from lineups and substitutions.
+    """Minutes per (matchId, playerId) row from lineups, substitutions and red cards.
 
-    Starters play from 0 until substituted (or the end); substitutes from their entry minute.
-    Red cards and stoppage time are not taken into account here.
+    A player is on from kick-off (starter) or their entry minute (substitute) until they are
+    substituted, sent off, or the match ends. Stoppage time is not counted: minutes are capped
+    at `match_length`, so a red card in added time counts as playing the full match.
     """
     start = lineups["sub_in_minute"].where(~lineups["starter"], 0)
-    end = lineups["sub_out_minute"].fillna(match_length).clip(upper=match_length)
+    end = (
+        pd.concat([lineups["sub_out_minute"], lineups["red_card_minute"]], axis=1)
+        .astype(float)
+        .min(axis=1)
+        .fillna(match_length)
+        .clip(upper=match_length)
+    )
     played = lineups["starter"] | lineups["sub_in_minute"].notna()
     return (end - start).clip(lower=0).where(played, 0)
