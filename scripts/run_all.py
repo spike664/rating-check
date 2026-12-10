@@ -26,6 +26,7 @@ STEPS = [
     "run_sensitivity.py",
     "run_replication.py",
     "make_results_table.py",
+    "make_figures.py",
 ]
 HERE = Path(__file__).parent
 

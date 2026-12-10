@@ -5,8 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ratingcheck"
 version = "0.1.0"
+license = {text = "MIT"}
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "matplotlib==3.11.2",
     "numpy==2.2.6",
     "pandas==2.2.3",
     "scikit-learn==1.5.2",
@@ -15,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest==8.3.4", "ruff==0.8.4"]
+app = ["streamlit==1.68.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
