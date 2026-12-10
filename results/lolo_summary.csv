@@ -1,0 +1,34 @@
+id,group,label,leagues_positive,replicated
+H1,defender,weak,4,True
+H1,midfielder,noise-limited,5,
+H1,forward,noise-limited,5,
+H2,defender,weak,5,True
+H2,midfielder,supported,5,True
+H2,forward,supported,5,True
+H3,defender,weak,5,True
+H3,midfielder,supported,5,True
+H3,forward,supported,5,True
+H4,defender,no evidence,2,
+H4,midfielder,noise-limited,1,
+H4,forward,noise-limited,3,
+H5,defender,no evidence,0,
+H5,midfielder,no evidence,2,
+H5,forward,supported,5,True
+H6,defender,no evidence,0,
+H6,midfielder,no evidence,5,
+H6,forward,supported,5,True
+H7,defender,supported,5,True
+H7,midfielder,supported,5,True
+H7,forward,noise-limited,4,
+H8,defender,weak,5,True
+H8,midfielder,supported,5,True
+H8,forward,noise-limited,5,
+H9,defender,supported,5,True
+H9,midfielder,supported,5,True
+H9,forward,supported,5,True
+H10,defender,weak,5,True
+H10,midfielder,supported,5,True
+H10,forward,weak,5,True
+H11,defender,no evidence,3,
+H11,midfielder,supported,5,True
+H11,forward,supported,5,True
