@@ -38,6 +38,9 @@ ATTRIBUTE_COLUMNS = [
     "mentality_aggression",
     "defending_standing_tackle",
     "defending_sliding_tackle",
+    "skill_fk_accuracy",
+    "mentality_penalties",
+    "skill_curve",
 ]
 
 

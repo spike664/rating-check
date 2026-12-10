@@ -1,0 +1,34 @@
+id,attribute,metric,group,n,ceiling,rho,ci_low,ci_high,rho_corrected,status,p,p_holm,label,opposite_sign
+H1,attacking_finishing,finishing,defender,288,0.5263,-0.0141,-0.1347,0.1164,-0.0268,testable,0.5960,1.0000,no evidence,False
+H1,attacking_finishing,finishing,midfielder,522,0.0000,0.0719,-0.0164,0.1540,,noise-limited,,,noise-limited,False
+H1,attacking_finishing,finishing,forward,316,0.4119,-0.0030,-0.1121,0.1094,-0.0072,noise-limited,,,noise-limited,False
+H2,attacking_short_passing,short_passing,defender,601,0.8478,0.0525,-0.0298,0.1309,0.0619,testable,0.1051,1.0000,no evidence,False
+H2,attacking_short_passing,short_passing,midfielder,586,0.8650,0.0165,-0.0651,0.0963,0.0191,testable,0.3466,1.0000,no evidence,False
+H2,attacking_short_passing,short_passing,forward,318,0.8130,-0.0430,-0.1542,0.0698,-0.0529,testable,0.7778,1.0000,no evidence,False
+H3,skill_long_passing,long_passing,defender,599,0.5465,-0.0631,-0.1435,0.0168,-0.1154,testable,0.9341,1.0000,no evidence,False
+H3,skill_long_passing,long_passing,midfielder,554,0.5834,-0.0104,-0.0928,0.0696,-0.0179,testable,0.5904,1.0000,no evidence,False
+H3,skill_long_passing,long_passing,forward,170,0.5312,0.0998,-0.0483,0.2465,0.1879,testable,0.1035,1.0000,no evidence,False
+H4,attacking_crossing,crossing,defender,289,0.5193,-0.0153,-0.1301,0.1044,-0.0295,testable,0.5989,1.0000,no evidence,False
+H4,attacking_crossing,crossing,midfielder,328,0.0754,-0.0240,-0.1286,0.0905,-0.3179,noise-limited,,,noise-limited,False
+H4,attacking_crossing,crossing,forward,202,0.3645,0.1008,-0.0305,0.2342,0.2766,noise-limited,,,noise-limited,False
+H5,skill_dribbling,gatt_win,defender,461,0.6473,-0.0265,-0.1165,0.0650,-0.0409,testable,0.7132,1.0000,no evidence,False
+H5,skill_dribbling,gatt_win,midfielder,575,0.7239,0.0519,-0.0290,0.1363,0.0717,testable,0.1081,1.0000,no evidence,False
+H5,skill_dribbling,gatt_win,forward,319,0.8706,-0.0249,-0.1266,0.0867,-0.0285,testable,0.6719,1.0000,no evidence,False
+H6,skill_ball_control,gatt_win,defender,461,0.6473,0.0096,-0.0798,0.1054,0.0148,testable,0.4067,1.0000,no evidence,False
+H6,skill_ball_control,gatt_win,midfielder,575,0.7239,0.0683,-0.0123,0.1495,0.0943,testable,0.0502,1.0000,no evidence,False
+H6,skill_ball_control,gatt_win,forward,319,0.8706,0.0007,-0.1024,0.1096,0.0008,testable,0.4932,1.0000,no evidence,False
+H7,defending_standing_tackle,gdef_win,defender,600,0.7689,0.0140,-0.0659,0.0901,0.0183,testable,0.3579,1.0000,no evidence,False
+H7,defending_standing_tackle,gdef_win,midfielder,585,0.6834,-0.0261,-0.1125,0.0528,-0.0382,testable,0.7385,1.0000,no evidence,False
+H7,defending_standing_tackle,gdef_win,forward,311,0.4582,-0.0442,-0.1519,0.0605,-0.0965,noise-limited,,,noise-limited,False
+H8,defending_sliding_tackle,gdef_win,defender,600,0.7689,0.0874,0.0095,0.1650,0.1137,testable,0.0159,0.4293,no evidence,False
+H8,defending_sliding_tackle,gdef_win,midfielder,585,0.6834,-0.0380,-0.1228,0.0392,-0.0556,testable,0.8203,1.0000,no evidence,False
+H8,defending_sliding_tackle,gdef_win,forward,311,0.4582,-0.0046,-0.1109,0.1084,-0.0101,noise-limited,,,noise-limited,False
+H9,attacking_heading_accuracy,air_win,defender,587,0.7630,0.0096,-0.0726,0.0894,0.0126,testable,0.4033,1.0000,no evidence,False
+H9,attacking_heading_accuracy,air_win,midfielder,528,0.8699,-0.0354,-0.1160,0.0506,-0.0407,testable,0.8036,1.0000,no evidence,False
+H9,attacking_heading_accuracy,air_win,forward,305,0.8339,0.0271,-0.0862,0.1412,0.0325,testable,0.3139,1.0000,no evidence,False
+H10,power_jumping,air_win,defender,587,0.7630,0.0209,-0.0616,0.0993,0.0274,testable,0.3108,1.0000,no evidence,False
+H10,power_jumping,air_win,midfielder,528,0.8699,-0.0608,-0.1454,0.0199,-0.0699,testable,0.9196,1.0000,no evidence,False
+H10,power_jumping,air_win,forward,305,0.8339,-0.0531,-0.1616,0.0612,-0.0637,testable,0.8230,1.0000,no evidence,False
+H11,mentality_aggression,fouls_p90,defender,601,0.8103,-0.0270,-0.1038,0.0549,-0.0333,testable,0.7426,1.0000,no evidence,False
+H11,mentality_aggression,fouls_p90,midfielder,586,0.8830,-0.0383,-0.1179,0.0468,-0.0434,testable,0.8224,1.0000,no evidence,False
+H11,mentality_aggression,fouls_p90,forward,319,0.9017,0.0142,-0.1018,0.1269,0.0158,testable,0.3967,1.0000,no evidence,False

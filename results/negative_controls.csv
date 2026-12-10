@@ -1,0 +1,10 @@
+id,attribute,metric,group,n,ceiling,rho,ci_low,ci_high,rho_corrected,status,p,clean
+N1,skill_fk_accuracy,gdef_win,defender,600,0.7689,-0.2506,-0.3250,-0.1743,-0.3259,testable,0.0001,False
+N1,skill_fk_accuracy,gdef_win,midfielder,585,0.6834,-0.1561,-0.2362,-0.0723,-0.2284,testable,0.0001,False
+N1,skill_fk_accuracy,gdef_win,forward,311,0.4582,0.0172,-0.0960,0.1293,0.0375,noise-limited,0.7704,True
+N2,mentality_penalties,air_win,defender,587,0.7630,-0.0985,-0.1836,-0.0133,-0.1291,testable,0.0184,False
+N2,mentality_penalties,air_win,midfielder,528,0.8699,-0.1469,-0.2295,-0.0597,-0.1688,testable,0.0013,False
+N2,mentality_penalties,air_win,forward,305,0.8339,0.0290,-0.0843,0.1467,0.0348,testable,0.6122,True
+N3,skill_curve,fouls_p90,defender,601,0.8103,0.0520,-0.0301,0.1345,0.0642,testable,0.1986,True
+N3,skill_curve,fouls_p90,midfielder,586,0.8830,-0.2643,-0.3400,-0.1863,-0.2994,testable,0.0001,False
+N3,skill_curve,fouls_p90,forward,319,0.9017,-0.3843,-0.4739,-0.2862,-0.4262,testable,0.0001,False
